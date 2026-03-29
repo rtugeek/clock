@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { useWidget } from '@widget-js/vue3'
+import { useWidget, useWidgetStorage } from '@widget-js/vue3'
 import { useDateFormat, useIntervalFn, useNow } from '@vueuse/core'
 import dayjs from 'dayjs'
 import 'dayjs/locale/zh-cn'
@@ -13,6 +13,8 @@ const time = useDateFormat(useNow(), 'HH:mm:ss')
 const date = ref('')
 const weekdayStr = ref('')
 const lunar = ref(Lunar.fromDate(new Date()))
+const font = useWidgetStorage('font', 'FiraCode')
+
 function update() {
   date.value = dayjs().format('MM月DD日')
   weekdayStr.value = dayjs().locale('zh-cn').format('dddd')
@@ -26,7 +28,7 @@ useIntervalFn(() => {
 
 <template>
   <widget-wrapper>
-    <div class="content">
+    <div class="content" :style="{ '--widget-font-family': font }">
       <div class="time">
         {{ time }}
       </div>
@@ -51,7 +53,7 @@ useIntervalFn(() => {
   color: var(--widget-color);
   .time{
     font-size: calc(4 * var(--widget-font-size));
-    font-family: 'FiraCode', sans-serif;
+    font-family: var(--widget-font-family, 'FiraCode'), sans-serif;
   }
 }
 </style>

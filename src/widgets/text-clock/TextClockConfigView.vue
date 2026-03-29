@@ -1,10 +1,12 @@
 <script lang="ts" setup>
-import { WidgetConfigOption, useWidget } from '@widget-js/vue3'
+import { SystemApi } from '@widget-js/core'
+import { WidgetConfigOption, useWidget, useWidgetStorage } from '@widget-js/vue3'
 
 const { widgetParams } = useWidget()
+const font = useWidgetStorage('font', 'FiraCode')
 
 const widgetConfigOption = new WidgetConfigOption({
-  custom: false,
+  custom: true,
   theme: {
     backgroundColor: true,
     borderRadius: true,
@@ -18,7 +20,14 @@ const widgetConfigOption = new WidgetConfigOption({
   <widget-edit-dialog
     :widget-params="widgetParams"
     :option="widgetConfigOption"
-  />
+    custom
+  >
+    <template #custom>
+      <el-form-item label="字体" prop="font">
+        <WidgetFontSelector v-model="font" />
+      </el-form-item>
+    </template>
+  </widget-edit-dialog>
 </template>
 
 <style scoped></style>
